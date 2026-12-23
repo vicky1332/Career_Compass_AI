@@ -1,116 +1,408 @@
-# CareerCompass AI
+# CareerCompass AI 🚀
+### Your Personal AI-Powered Career Development Assistant
 
-**CareerCompass AI** is a personalised AI career development platform built with **Python**, **Streamlit**, **LangChain**, and the **Google Gemini API**. It helps students, fresh graduates, and job seekers understand their skills, discover suitable entry-level technology roles, close skill gaps with tailored learning roadmaps, align their resumes with job descriptions, and practise role-specific mock interviews.
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://careercompassai-fuhevtllvkrxgfucvkruxn.streamlit.app/)
+[![Python](https://img.shields.io/badge/Python-3.x-blue)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B)](https://streamlit.io/)
+[![LangChain](https://img.shields.io/badge/LangChain-LLM%20Framework-green)](https://www.langchain.com/)
+[![Gemini](https://img.shields.io/badge/Google-Gemini-orange)](https://ai.google.dev/)
 
-> **Architecture Note:** This is a **standalone LangChain** application — **not** a RAG or agentic system. It intentionally uses document loaders, text splitters, `ChatPromptTemplate`, LCEL runnables, Pydantic structured outputs, and explicit `MessagesPlaceholder` conversation history without vector databases, embeddings, retrievers, or autonomous agents.
+**CareerCompass AI** is an AI-powered career development platform designed to help students, fresh graduates, and job seekers make informed career decisions. It analyses resumes, identifies existing skills, recommends suitable technology career paths, generates personalised learning roadmaps, evaluates job description compatibility, and conducts interactive mock interviews.
 
-## Features
+Instead of using separate tools for resume analysis, career guidance, skill development, and interview preparation, CareerCompass AI brings these activities together into one personalised application.
 
-1. **AI Resume Parser** — Upload text-based PDF or DOCX resumes. Uses LangChain document loaders (`PyPDFLoader`, `Docx2txtLoader`) and `RecursiveCharacterTextSplitter` to extract and merge a deduplicated structured profile. Distinguishes **explicit** vs **inferred** skills, categorises skills into clear groups, and lets users review and edit the profile.
-2. **Career Role Recommendations** — Evaluates the candidate profile against six structured entry-level technology role competency profiles in `data/roles.json` (`AI Engineer`, `Machine Learning Engineer`, `Data Scientist`, `Data Analyst`, `Python Developer`, `Data Engineer`). Uses **deterministic Python scoring** with configurable weights (not LLM-invented percentages or hiring probabilities), paired with grounded Gemini explanations.
-3. **Personalised Learning Roadmap** — Generates a phased, gap-focused roadmap for any selected target role, skipping deep modules for skills already covered. Includes topics, practical exercises, mini-projects, milestones, resources, interactive progress checkboxes, and CSV export.
-4. **Job Description Analyser** — Paste or upload a JD (PDF, DOCX, TXT) to compute a deterministic compatibility index (75% required / 25% preferred skills), matched/missing/partial requirements, supporting resume evidence, and optional **truthful** professional summary and bullet rewrites.
-5. **AI Mock Interview Coach** — Conducts one-question-at-a-time text mock interviews tailored to the selected role and candidate resume. Evaluates technical correctness, conceptual understanding, completeness, and clarity using modern `MessagesPlaceholder` context (no deprecated memory APIs), provides stronger answers and follow-ups, and generates a final performance report.
-6. **Career Dashboard** — Central hub displaying KPIs, skill category distribution chart, role-fit comparison chart, roadmap progress, recent JD analyses, interview summaries, and downloadable Markdown/JSON/CSV reports.
+🔗 **Live Application:** [CareerCompass AI](https://careercompassai-fuhevtllvkrxgfucvkruxn.streamlit.app/)
 
-## Project Structure
+---
+
+## 🎯 What Does CareerCompass AI Do?
+
+CareerCompass AI takes a user's resume as the starting point and helps them understand where they currently stand and what they can do to move towards their desired career.
+
+The application follows a connected career development workflow:
+
+1. **Understand your profile:** Upload a resume and extract your education, technical skills, projects, internships, and experience.
+2. **Explore career opportunities:** Discover suitable entry-level technology roles based on your existing profile.
+3. **Identify skill gaps:** Understand which competencies you already possess and which ones need improvement.
+4. **Build a learning plan:** Receive a personalised roadmap for your selected career path.
+5. **Evaluate job compatibility:** Compare your resume against actual job descriptions and identify missing requirements.
+6. **Prepare for interviews:** Practise role-specific technical and project-based interviews and receive personalised feedback.
+
+The goal is to turn resume analysis into an actionable career development experience.
+
+---
+
+## ✨ Key Features
+
+### 1. AI Resume Parser & Skill Analyzer
+
+Upload a resume in PDF or DOCX format and automatically extract:
+
+- Personal and contact information
+- Educational qualifications
+- Technical and soft skills
+- Internship and work experience
+- Projects and technologies used
+- Certifications
+
+Skills are organised into relevant categories such as Programming, Databases, Data Analysis, Machine Learning, Deep Learning, NLP, Generative AI, Cloud & MLOps, and Development Tools.
+
+The application distinguishes explicitly mentioned skills from inferred skills, provides supporting resume evidence, and allows users to review and edit the extracted profile.
+
+### 2. AI Career Role Recommendations
+
+Discover suitable entry-level technology career paths based on your skills, education, projects, and experience.
+
+The application currently supports six roles:
+
+- AI Engineer
+- Machine Learning Engineer
+- Data Scientist
+- Data Analyst
+- Python Developer
+- Data Engineer
+
+Each recommendation includes:
+
+- Role description and responsibilities
+- Matching skills
+- Missing or insufficiently evidenced skills
+- Role compatibility score
+- Reasons supporting the recommendation
+
+Role-fit scores are calculated through transparent, configurable Python-based competency matching rather than arbitrary LLM-generated percentages.
+
+### 3. Personalised Learning Roadmap
+
+Select a target career role and receive a personalised learning roadmap based on your existing skills and identified gaps.
+
+Each roadmap includes:
+
+- Learning phases and topic sequences
+- Skills that need improvement
+- Practical exercises and mini-projects
+- Recommended learning resources
+- Milestones and estimated durations
+- Interactive progress tracking
+- CSV export
+
+The roadmap focuses on developing missing competencies instead of unnecessarily repeating topics the user has already covered.
+
+### 4. Job Description Analyzer & Resume Matcher
+
+Upload or paste a job description to evaluate how closely your resume aligns with the role requirements.
+
+The application identifies:
+
+- Matched skills
+- Missing skills
+- Partially matched requirements
+- Supporting evidence from the resume
+- Job description compatibility score
+
+It can also suggest improvements to your professional summary and project or experience descriptions while preserving the information actually present in your profile.
+
+### 5. AI Mock Interview Coach
+
+Practise interviews tailored to your selected job role and resume.
+
+Choose your interview category, difficulty level, and number of questions.
+
+The interview coach:
+
+- Generates role-specific questions.
+- Conducts interviews one question at a time.
+- Uses the candidate's resume and project experience to personalise questions.
+- Evaluates answers based on technical correctness, conceptual understanding, completeness, and clarity.
+- Provides constructive feedback and improved sample answers.
+- Asks relevant follow-up questions.
+- Generates a final interview performance report with strengths and areas for improvement.
+
+### 6. Personal Career Dashboard
+
+Access your career information from one central dashboard.
+
+It includes:
+
+- Career profile and skill overview
+- Skill category distribution
+- Job role compatibility comparisons
+- Learning roadmap progress
+- Recent job description analyses
+- Mock interview performance summaries
+- Downloadable career reports in Markdown, JSON, and CSV formats
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming and application logic |
+| Streamlit | Interactive web application |
+| LangChain | LLM application development and chain orchestration |
+| Google Gemini API | Language model and AI-powered analysis |
+| LangChain Document Loaders | PDF and DOCX document processing |
+| Text Splitters | Handling lengthy documents in manageable chunks |
+| ChatPromptTemplate | Structured prompt engineering |
+| LCEL / Runnables | Composing reusable LLM chains |
+| Pydantic | Structured outputs and data validation |
+| Pandas | Data processing and report generation |
+
+---
+
+## 🏗️ Architecture
+
+CareerCompass AI uses a modular, standalone LangChain architecture.
+
+The application processes user-provided documents, extracts structured information through LLM chains, and uses Python-based logic for deterministic matching and calculations.
+
+**High-level workflow:**
+
+```text
+              User
+               |
+               v
+       Streamlit Interface
+               |
+               v
+       Document Processing
+       (PDF / DOCX Loaders)
+               |
+               v
+          Text Splitters
+               |
+               v
+      LangChain Prompt Chains
+               |
+               v
+         Google Gemini
+               |
+               v
+      Pydantic Structured Output
+               |
+               v
+       Python Business Logic
+               |
+       +-------+--------+
+       |       |        |
+       v       v        v
+    Career   Job JD   Interview
+    Matching Analysis Evaluation
+       |       |        |
+       +-------+--------+
+               |
+               v
+       Personalised Results
+               |
+               v
+         Streamlit Dashboard
+```
+
+### LangChain Concepts Demonstrated
+
+This project demonstrates practical implementation of:
+
+- Chat Models
+- Message Handling
+- Prompt Templates
+- Document Loaders
+- Text Splitters
+- Pydantic Structured Outputs
+- LCEL and Runnable Composition
+- Conversation History using `MessagesPlaceholder`
+- Modular and reusable LLM chains
+
+**Architecture Note:** CareerCompass AI is intentionally built as a standalone LangChain application. It does not use RAG, embeddings, vector databases, retrievers, autonomous agents, or agentic workflows.
+
+---
+
+## 📁 Project Structure
 
 ```text
 Career_Compass_AI/
-├── app.py                        # Streamlit entry point & navigation
-├── requirements.txt              # Project dependencies
-├── .env.example                  # Placeholder API key template
+│
+├── app.py
+├── requirements.txt
+├── .env.example
 ├── README.md
+│
 ├── data/
-│   ├── roles.json                # Structured competency profiles (6 roles)
-│   └── samples/                  # Synthetic sample resume (PDF/DOCX/TXT) & JD
+│   ├── roles.json
+│   └── samples/
+│       ├── sample_resume.pdf
+│       ├── sample_resume.docx
+│       └── sample_jd.txt
+│
 ├── scripts/
-│   └── generate_samples.py       # Reproducible generator for sample PDF/DOCX
+│   └── generate_samples.py
+│
 ├── src/
-│   ├── config.py                 # Env/secrets config & Gemini LLM factory
-│   ├── schemas.py                # Pydantic v2 structured output schemas
-│   ├── document_loader.py        # LangChain PDF/DOCX loaders & text splitters
-│   ├── role_matcher.py           # Deterministic merging, matching & scoring
-│   ├── prompts.py                # Reusable ChatPromptTemplate definitions
-│   ├── chains.py                 # Modular LCEL chains
-│   ├── interview.py              # Session interview manager (MessagesPlaceholder)
-│   ├── reports.py                # Pandas tables & downloadable report builders
-│   └── ui/                       # Modular Streamlit pages & CSS styling
-└── tests/                        # Unit tests for schemas, matcher & reports
+│   ├── config.py
+│   ├── schemas.py
+│   ├── document_loader.py
+│   ├── role_matcher.py
+│   ├── prompts.py
+│   ├── chains.py
+│   ├── interview.py
+│   ├── reports.py
+│   │
+│   └── ui/
+│       └── Streamlit pages and styling
+│
+└── tests/
+    └── Unit tests
 ```
 
-## Setup & Installation
+---
 
-### 1. Clone or open the project directory
+## ⚙️ Setup & Installation
+
+Follow these steps to run CareerCompass AI locally.
+
+### Prerequisites
+
+- Python installed on your system
+- Git
+- A Google Gemini API key
+
+### 1. Clone the repository
 
 ```bash
+git clone https://github.com/vicky1332/Career_Compass_AI.git
 cd Career_Compass_AI
 ```
 
-### 2. Create a virtual environment (recommended)
+### 2. Create a virtual environment
 
 ```bash
-python -m venv venv
-# Windows (PowerShell):
-.\venv\Scripts\Activate.ps1
-# macOS / Linux:
-source venv/bin/activate
+python -m venv .venv
+```
+
+Activate it:
+
+**Windows (PowerShell):**
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+```bash
+source .venv/bin/activate
 ```
 
 ### 3. Install dependencies
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Configure your Gemini API key
+### 4. Configure the Gemini API key
 
-Copy `.env.example` to `.env` and add your Google Gemini API key (obtain one from Google AI Studio):
+Obtain a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
+Create a `.env` file by copying the provided template.
+
+**Windows (PowerShell):**
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux:**
 ```bash
 cp .env.example .env
 ```
 
-Edit `.env`:
+Open `.env` and configure:
 
 ```env
 GEMINI_API_KEY=your_actual_gemini_api_key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 GEMINI_TEMPERATURE=0.2
 ```
 
-Alternatively, you can configure `.streamlit/secrets.toml`:
+The model setting is optional and can be changed to another supported Gemini model.
+
+**Important:** Never commit your `.env` file or expose your API key publicly.
+
+Alternatively, configure Streamlit secrets by creating `.streamlit/secrets.toml`:
 
 ```toml
 GEMINI_API_KEY = "your_actual_gemini_api_key"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_TEMPERATURE = "0.2"
 ```
 
-Never commit `.env` or `secrets.toml` to version control.
+The application can also read `GOOGLE_API_KEY` as an alternative API-key environment variable.
 
-## Running the Application
+### 5. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-The app will open in your browser at `http://localhost:8501`.
+The application will open in your browser at:
 
-### Quick Demo with Synthetic Data
+```text
+http://localhost:8501
+```
 
-Synthetic sample files are included in `data/samples/`:
-- `sample_resume.pdf` / `sample_resume.docx` (can be loaded directly from **Resume Analysis → Load & Parse Sample**)
-- `sample_jd.txt` (can be loaded directly from **Job Description Matching → Load Sample JD**)
+---
 
-## Running Tests
+## 🧪 Quick Demo with Sample Data
+
+The repository includes synthetic sample documents to help you explore the application without uploading your own resume.
+
+Available samples:
+
+- `data/samples/sample_resume.pdf`
+- `data/samples/sample_resume.docx`
+- `data/samples/sample_jd.txt`
+
+You can load the sample resume directly from:
+
+**Resume Analysis → Load & Parse Sample**
+
+You can load the sample job description from:
+
+**Job Description Matching → Load Sample JD**
+
+These files contain synthetic demonstration data and are intended for testing the application.
+
+---
+
+## ✅ Running Tests
+
+Execute the unit tests using:
 
 ```bash
 pytest -v
 ```
 
-The unit test suite validates Pydantic schemas, chunk-level profile merging/deduplication, alias normalization, deterministic role-fit scoring, custom weight normalization, JD compatibility scoring, interview session history tracking, and Pandas/Markdown report generation.
+The test suite covers:
 
-## Privacy & Scope Notes
+- Pydantic schema validation
+- Chunk-level resume profile merging and deduplication
+- Skill alias normalisation
+- Deterministic role-fit scoring
+- Custom scoring weight normalisation
+- Job description compatibility scoring
+- Interview session history tracking
+- Pandas and Markdown report generation
 
-- Uploaded resumes and personal details are processed in **ephemeral temporary directories** and kept only in your active Streamlit session. Use **Reset Session Data** in the sidebar to clear everything immediately.
-- Currently supports text-based PDF and DOCX resumes. OCR for scanned/image-only PDFs is outside the initial scope.
-- Role-fit and JD compatibility scores are transparent competency-alignment indices computed in Python — not hiring probabilities.
+---
+
+## 🔒 Privacy & Scope
+
+- Uploaded resumes and personal information are processed in temporary directories and retained within the active Streamlit session.
+- Use **Reset Session Data** in the sidebar to clear the application's session data.
+- Resume content is sent to the configured Google Gemini API for AI-powered analysis. Avoid uploading confidential personal information unless you are comfortable with this processing.
+- The initial version supports text-based PDF and DOCX resumes. Scanned or image-only PDF processing through OCR is not supported.
+- Role-fit and job compatibility scores are guidance-based competency alignment measures, not guarantees of employment or hiring probabilities.
+- AI-generated recommendations and interview evaluations should be reviewed by the user.
+
+---
+
+## 👨‍💻 Author
+Trivikram Kambhampati

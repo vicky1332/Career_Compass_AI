@@ -1,0 +1,33 @@
+Job Title: Junior AI Engineer
+Company: NovaStack AI Labs (Synthetic Sample Posting)
+Location: Bengaluru / Hybrid
+Experience: 0-1 Years (Freshers & Final-Year Graduates Welcome)
+
+About the Role:
+We are looking for a Junior AI Engineer to join our Applied AI team. You will build,
+evaluate, and deploy reliable LLM-powered features using Python and modern orchestration
+frameworks.
+
+Key Responsibilities:
+- Build structured LLM workflows using Python, LangChain, and foundation model APIs.
+- Design, test, and refine prompt templates with strict schema validation (Pydantic).
+- Integrate AI features into clean REST APIs using FastAPI and internal Streamlit prototypes.
+- Evaluate output accuracy, latency, and edge cases across diverse user inputs.
+- Collaborate with backend and data engineers using Git workflows and Docker containers.
+
+Required Skills:
+- Strong proficiency in Python and Object-Oriented Programming.
+- Hands-on experience with LangChain and Generative AI APIs (Gemini or OpenAI).
+- Solid understanding of Prompt Engineering, NLP fundamentals, and Machine Learning.
+- Experience building REST APIs with FastAPI or Flask.
+- Working knowledge of SQL and Git version control.
+- Familiarity with Pydantic for structured data validation.
+
+Preferred Skills:
+- Experience with Docker and cloud deployment (AWS or GCP).
+- Familiarity with PyTorch or Hugging Face Transformers.
+- Exposure to automated testing (Pytest) and CI/CD pipelines.
+- Experience building interactive demos with Streamlit.
+
+Education:
+- Bachelor's degree in Computer Science, Artificial Intelligence, Data Science, or related field.

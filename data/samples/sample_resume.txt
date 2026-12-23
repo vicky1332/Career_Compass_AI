@@ -1,0 +1,49 @@
+AARAV MEHTA (SYNTHETIC SAMPLE CANDIDATE)
+Email: aarav.mehta.sample@example.com | Phone: +91-90000-12345
+Location: Bengaluru, India
+LinkedIn: linkedin.com/in/aarav-mehta-sample | GitHub: github.com/aarav-mehta-sample
+
+PROFESSIONAL SUMMARY
+Final-year B.Tech Computer Science student passionate about Python software development,
+applied machine learning, and generative AI applications. Experienced in building
+data-driven web apps with Streamlit, LangChain, Scikit-Learn, and SQL.
+
+EDUCATION
+Bachelor of Technology (B.Tech) in Computer Science and Engineering
+National Institute of Sample Technology, Bengaluru | 2022 - 2026 | CGPA: 8.6/10
+
+TECHNICAL SKILLS
+Programming: Python, SQL, C++
+Data Analysis: Pandas, NumPy, Matplotlib, Seaborn, Excel
+Machine Learning & AI: Scikit-Learn, Machine Learning, NLP, Generative AI, LangChain, Prompt Engineering
+Databases: PostgreSQL, MySQL
+Tools & Frameworks: Git, GitHub, Streamlit, FastAPI, Pydantic, Jupyter, Docker (basic)
+Soft Skills: Problem Solving, Technical Writing, Team Collaboration
+
+INTERNSHIP EXPERIENCE
+Data Science Intern — FinSight Analytics (Synthetic Demo Corp) | May 2025 - Jul 2025 | Remote
+- Built automated data cleaning pipelines in Python and Pandas to process 120k+ transaction records.
+- Wrote PostgreSQL queries to aggregate monthly customer retention and cohort metrics.
+- Trained and evaluated a baseline Logistic Regression churn model using Scikit-Learn (F1 score: 0.78).
+- Presented weekly EDA findings and dashboard visuals to the product mentor using Matplotlib and Seaborn.
+
+PROJECTS
+1. SmartDocs Q&A Assistant
+- Built a Streamlit web application powered by LangChain and Google Gemini API to summarize technical PDFs.
+- Designed structured Pydantic output schemas and reusable ChatPromptTemplate pipelines.
+- Technologies: Python, LangChain, Gemini API, Streamlit, Pydantic, PyPDF
+
+2. Customer Churn Prediction App
+- Performed exploratory data analysis, missing-value imputation, and feature scaling on a telecom dataset.
+- Compared Logistic Regression, Random Forest, and XGBoost classifiers using cross-validation.
+- Deployed an interactive prediction demo via FastAPI and Streamlit.
+- Technologies: Python, Scikit-Learn, XGBoost, Pandas, FastAPI, Streamlit
+
+3. Personal Expense Tracker API
+- Developed a RESTful CRUD backend using FastAPI, Pydantic validation, and PostgreSQL.
+- Wrote unit tests with Pytest covering key validation and API response cases.
+- Technologies: Python, FastAPI, PostgreSQL, REST APIs, Pytest, Git
+
+CERTIFICATIONS
+- Machine Learning Specialization — Coursera (2025)
+- SQL (Intermediate) Certificate — HackerRank (2024)

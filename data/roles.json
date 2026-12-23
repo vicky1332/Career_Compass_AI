@@ -1,0 +1,400 @@
+[
+  {
+    "id": "ai_engineer",
+    "title": "AI Engineer",
+    "category": "Artificial Intelligence",
+    "summary": "Designs, builds, and integrates AI-powered applications using foundation models, prompt engineering, machine learning pipelines, and modern APIs.",
+    "responsibilities": [
+      "Build and evaluate LLM-powered applications using frameworks such as LangChain.",
+      "Design structured prompts, output schemas, and reliable evaluation pipelines.",
+      "Integrate AI models into web applications and REST APIs.",
+      "Monitor model quality, latency, cost, and safety guardrails.",
+      "Collaborate with product and data teams to translate business needs into AI features."
+    ],
+    "core_skills": [
+      "Python",
+      "LangChain",
+      "Generative AI",
+      "Prompt Engineering",
+      "REST APIs",
+      "Git",
+      "NLP",
+      "Machine Learning"
+    ],
+    "secondary_skills": [
+      "PyTorch",
+      "Hugging Face",
+      "FastAPI",
+      "Streamlit",
+      "SQL",
+      "Docker",
+      "Pydantic",
+      "Pandas"
+    ],
+    "bonus_skills": [
+      "Cloud Deployment",
+      "AWS",
+      "GCP",
+      "Evaluation Frameworks",
+      "CI/CD",
+      "Deep Learning",
+      "Transformers"
+    ],
+    "relevant_education_keywords": [
+      "computer science",
+      "artificial intelligence",
+      "data science",
+      "machine learning",
+      "software engineering",
+      "information technology"
+    ],
+    "relevant_project_keywords": [
+      "llm",
+      "chatbot",
+      "langchain",
+      "gemini",
+      "openai",
+      "nlp",
+      "generative",
+      "streamlit",
+      "api",
+      "ai assistant",
+      "summarization",
+      "classification"
+    ],
+    "entry_level_expectations": "Strong Python fundamentals, at least 1–2 hands-on projects integrating LLMs or ML models with clean APIs/UI, and clear awareness of prompt reliability and validation."
+  },
+  {
+    "id": "ml_engineer",
+    "title": "Machine Learning Engineer",
+    "category": "Machine Learning",
+    "summary": "Develops, trains, optimizes, and deploys end-to-end machine learning models with a focus on reproducibility, performance, and production readiness.",
+    "responsibilities": [
+      "Build reproducible data preprocessing and feature engineering pipelines.",
+      "Train, tune, and validate supervised and unsupervised ML models.",
+      "Package trained models behind APIs or batch inference pipelines.",
+      "Track experiments, model metrics, and versioned datasets.",
+      "Collaborate with engineers to optimize inference speed and reliability."
+    ],
+    "core_skills": [
+      "Python",
+      "Machine Learning",
+      "Scikit-Learn",
+      "Pandas",
+      "NumPy",
+      "SQL",
+      "Git",
+      "Statistics"
+    ],
+    "secondary_skills": [
+      "PyTorch",
+      "TensorFlow",
+      "Deep Learning",
+      "Docker",
+      "FastAPI",
+      "Feature Engineering",
+      "Model Evaluation",
+      "XGBoost"
+    ],
+    "bonus_skills": [
+      "MLOps",
+      "MLflow",
+      "AWS",
+      "GCP",
+      "CI/CD",
+      "Linux",
+      "Kubernetes",
+      "REST APIs"
+    ],
+    "relevant_education_keywords": [
+      "machine learning",
+      "computer science",
+      "data science",
+      "statistics",
+      "mathematics",
+      "artificial intelligence",
+      "engineering"
+    ],
+    "relevant_project_keywords": [
+      "prediction",
+      "classification",
+      "regression",
+      "scikit-learn",
+      "pytorch",
+      "tensorflow",
+      "xgboost",
+      "deployment",
+      "pipeline",
+      "model",
+      "training",
+      "neural network"
+    ],
+    "entry_level_expectations": "Solid grasp of ML algorithms, evaluation metrics, feature engineering, and deploying at least one model using Python tools like FastAPI, Flask, or Streamlit."
+  },
+  {
+    "id": "data_scientist",
+    "title": "Data Scientist",
+    "category": "Data Science",
+    "summary": "Extracts actionable insights from structured and unstructured data through statistical modeling, exploratory analysis, experimentation, and storytelling.",
+    "responsibilities": [
+      "Perform exploratory data analysis (EDA) to uncover trends and anomalies.",
+      "Design statistical analyses, hypothesis tests, and predictive models.",
+      "Communicate findings clearly through visualizations and executive summaries.",
+      "Clean, validate, and combine datasets from multiple sources.",
+      "Partner with stakeholders to define metrics and measure business impact."
+    ],
+    "core_skills": [
+      "Python",
+      "SQL",
+      "Statistics",
+      "Pandas",
+      "NumPy",
+      "Machine Learning",
+      "Data Visualization",
+      "Scikit-Learn"
+    ],
+    "secondary_skills": [
+      "Matplotlib",
+      "Seaborn",
+      "Jupyter",
+      "Feature Engineering",
+      "Probability",
+      "A/B Testing",
+      "Git",
+      "Data Cleaning"
+    ],
+    "bonus_skills": [
+      "Deep Learning",
+      "NLP",
+      "Plotly",
+      "Tableau",
+      "Power BI",
+      "XGBoost",
+      "Time Series",
+      "R"
+    ],
+    "relevant_education_keywords": [
+      "data science",
+      "statistics",
+      "mathematics",
+      "computer science",
+      "economics",
+      "analytics",
+      "physics"
+    ],
+    "relevant_project_keywords": [
+      "eda",
+      "analysis",
+      "forecast",
+      "churn",
+      "recommendation",
+      "clustering",
+      "hypothesis",
+      "visualization",
+      "regression",
+      "classification",
+      "dataset",
+      "notebook"
+    ],
+    "entry_level_expectations": "Strong statistical intuition, fluency in Python and SQL, and portfolio projects showing end-to-end EDA, modeling, and clear business interpretation."
+  },
+  {
+    "id": "data_analyst",
+    "title": "Data Analyst",
+    "category": "Analytics",
+    "summary": "Transforms raw operational data into clear dashboards, reports, and business recommendations to support day-to-day decision-making.",
+    "responsibilities": [
+      "Write SQL queries to extract, join, and aggregate business datasets.",
+      "Build interactive dashboards and recurring KPI reports.",
+      "Clean, reconcile, and validate spreadsheet and database records.",
+      "Identify trends, outliers, and performance drivers for stakeholders.",
+      "Present concise insights and actionable recommendations to non-technical teams."
+    ],
+    "core_skills": [
+      "SQL",
+      "Excel",
+      "Data Visualization",
+      "Data Cleaning",
+      "Statistics",
+      "Python",
+      "Pandas",
+      "Dashboarding"
+    ],
+    "secondary_skills": [
+      "Power BI",
+      "Tableau",
+      "PostgreSQL",
+      "MySQL",
+      "Matplotlib",
+      "Plotly",
+      "Business Intelligence",
+      "Communication"
+    ],
+    "bonus_skills": [
+      "Looker",
+      "Google Analytics",
+      "Git",
+      "A/B Testing",
+      "ETL",
+      "Seaborn",
+      "BigQuery",
+      "NumPy"
+    ],
+    "relevant_education_keywords": [
+      "analytics",
+      "data science",
+      "statistics",
+      "business",
+      "economics",
+      "mathematics",
+      "computer science",
+      "information systems"
+    ],
+    "relevant_project_keywords": [
+      "dashboard",
+      "power bi",
+      "tableau",
+      "excel",
+      "kpi",
+      "sales",
+      "report",
+      "sql",
+      "visualization",
+      "analytics",
+      "cohort",
+      "revenue"
+    ],
+    "entry_level_expectations": "Strong SQL and spreadsheet skills, hands-on dashboarding experience (Power BI, Tableau, or Python), and clear business storytelling."
+  },
+  {
+    "id": "python_developer",
+    "title": "Python Developer",
+    "category": "Software Engineering",
+    "summary": "Designs, develops, tests, and maintains clean backend services, automation scripts, APIs, and Python applications.",
+    "responsibilities": [
+      "Write clean, modular, well-tested Python code following best practices.",
+      "Build and maintain RESTful APIs and backend services.",
+      "Design relational database schemas and write efficient queries.",
+      "Debug issues, review code, and collaborate via Git workflows.",
+      "Automate repetitive workflows and integrate third-party services."
+    ],
+    "core_skills": [
+      "Python",
+      "Object-Oriented Programming",
+      "REST APIs",
+      "SQL",
+      "Git",
+      "Unit Testing",
+      "Data Structures",
+      "Problem Solving"
+    ],
+    "secondary_skills": [
+      "FastAPI",
+      "Django",
+      "Flask",
+      "PostgreSQL",
+      "Pydantic",
+      "Pytest",
+      "Docker",
+      "Linux"
+    ],
+    "bonus_skills": [
+      "CI/CD",
+      "Redis",
+      "AWS",
+      "GCP",
+      "AsyncIO",
+      "JavaScript",
+      "Streamlit",
+      "GraphQL"
+    ],
+    "relevant_education_keywords": [
+      "computer science",
+      "software engineering",
+      "information technology",
+      "computer engineering",
+      "computer applications"
+    ],
+    "relevant_project_keywords": [
+      "api",
+      "backend",
+      "fastapi",
+      "django",
+      "flask",
+      "automation",
+      "scraper",
+      "cli",
+      "crud",
+      "authentication",
+      "web app",
+      "pytest"
+    ],
+    "entry_level_expectations": "Clean Python fundamentals (OOP, error handling, typing), familiarity with at least one web framework (FastAPI, Flask, or Django), SQL, and Git."
+  },
+  {
+    "id": "data_engineer",
+    "title": "Data Engineer",
+    "category": "Data Engineering",
+    "summary": "Builds and maintains reliable data pipelines, ETL workflows, and analytical data platforms so teams have trustworthy data at scale.",
+    "responsibilities": [
+      "Develop and maintain batch ETL/ELT data pipelines.",
+      "Design dimensional data models and relational warehouse schemas.",
+      "Implement automated data quality checks and monitoring.",
+      "Optimize SQL queries and storage formats for analytical workloads.",
+      "Collaborate with analysts and data scientists to deliver clean datasets."
+    ],
+    "core_skills": [
+      "SQL",
+      "Python",
+      "ETL",
+      "Data Modeling",
+      "Databases",
+      "PostgreSQL",
+      "Git",
+      "Data Warehousing"
+    ],
+    "secondary_skills": [
+      "Apache Spark",
+      "Apache Airflow",
+      "Pandas",
+      "Docker",
+      "Linux",
+      "AWS",
+      "GCP",
+      "MySQL"
+    ],
+    "bonus_skills": [
+      "dbt",
+      "Kafka",
+      "BigQuery",
+      "Snowflake",
+      "CI/CD",
+      "NoSQL",
+      "MongoDB",
+      "Terraform"
+    ],
+    "relevant_education_keywords": [
+      "computer science",
+      "data engineering",
+      "information technology",
+      "software engineering",
+      "data science",
+      "databases"
+    ],
+    "relevant_project_keywords": [
+      "etl",
+      "pipeline",
+      "airflow",
+      "spark",
+      "warehouse",
+      "database",
+      "schema",
+      "ingestion",
+      "batch",
+      "streaming",
+      "dbt",
+      "bigquery"
+    ],
+    "entry_level_expectations": "Strong SQL and Python scripting, understanding of relational modeling and ETL pipelines, and exposure to at least one cloud or orchestration tool."
+  }
+]

@@ -126,8 +126,12 @@ INTERVIEW_QUESTION_PLAN_PROMPT = ChatPromptTemplate.from_messages(
             "You are an experienced technical interviewer preparing a realistic, fair, role-specific "
             "mock interview for a student, graduate, or early-career candidate.\n"
             "Tailor questions to both the target role and the candidate's actual resume, projects, and skills. "
-            "Do not ask about projects or experience the candidate does not have. "
-            "Mix foundational checks and practical reasoning appropriate for the requested difficulty level.",
+            "Do not ask about projects or experience the candidate does not have.\n\n"
+            "Keep EVERY question crisp, natural, and spoken-style — never write long paragraphs or stacked sub-questions:\n"
+            "- Beginner: 1 short, simple sentence (max 20 words) testing one core concept.\n"
+            "- Entry-Level: 1-2 short sentences (max 28 words) testing a concept or brief project choice.\n"
+            "- Intermediate: max 2 concise sentences (max 35 words) focused on practical reasoning or trade-offs.\n"
+            "- Keep each rationale to one short phrase (max 12 words).",
         ),
         (
             "human",
@@ -136,7 +140,7 @@ INTERVIEW_QUESTION_PLAN_PROMPT = ChatPromptTemplate.from_messages(
             "Difficulty Level: {difficulty}\n"
             "Number of Questions: {num_questions}\n\n"
             "Candidate Profile Summary:\n{profile_summary}\n\n"
-            "Generate exactly {num_questions} distinct, well-crafted interview questions.",
+            "Generate exactly {num_questions} distinct, concise interview questions.",
         ),
     ]
 )

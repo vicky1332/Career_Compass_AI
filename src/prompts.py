@@ -86,13 +86,18 @@ JD_EXTRACTION_PROMPT = ChatPromptTemplate.from_messages(
         (
             "system",
             "You are an expert technical recruiter and job description analyst. "
-            "Extract the structured requirements from the job description text. "
-            "Use clean, canonical skill names (e.g., 'Python', 'SQL', 'Scikit-Learn', 'FastAPI', 'Power BI'). "
-            "Separate mandatory/required skills from nice-to-have/preferred skills.",
+            "Read the ENTIRE job description from start to finish before extracting.\n\n"
+            "Rules:\n"
+            "- SKIP corporate boilerplate such as 'About the Company', company mission/values, "
+            "benefits, diversity/inclusion statements, and legal disclaimers — focus strictly on the ROLE.\n"
+            "- Extract ALL role-specific required skills, tools, frameworks, methodologies, and domain competencies "
+            "using clean, canonical names (e.g., 'Python', 'SQL', 'Risk Management', 'Compliance', 'Excel', 'Power BI').\n"
+            "- Separate mandatory/required skills from nice-to-have/preferred skills.\n"
+            "- Capture key responsibilities, education requirements, and experience level even if they appear near the end of the document.",
         ),
         (
             "human",
-            "Analyze this job description and extract structured requirements:\n\n{jd_text}",
+            "Analyze the complete job description below and extract all role-specific structured requirements:\n\n{jd_text}",
         ),
     ]
 )

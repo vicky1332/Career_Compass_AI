@@ -78,6 +78,8 @@ def render_jd_page(model_name: str) -> None:
                         st.session_state["jd_uploaded_meta"] = {
                             "filename": doc.filename,
                             "word_count": doc.word_count,
+                            "page_count": doc.page_count,
+                            "char_count": doc.char_count,
                             "file_type": doc.file_type,
                         }
                         st.session_state.pop("jd_upload_error", None)
@@ -92,12 +94,20 @@ def render_jd_page(model_name: str) -> None:
                 elif st.session_state.get("jd_uploaded_text"):
                     meta = st.session_state.get("jd_uploaded_meta") or {}
                     jd_text = st.session_state["jd_uploaded_text"]
+                    page_count = meta.get("page_count", 1)
                     st.success(
                         f"Loaded **{meta.get('filename', jd_file.name)}** "
-                        f"({meta.get('file_type', 'DOC')}, {meta.get('word_count', len(jd_text.split()))} words)."
+                        f"({meta.get('file_type', 'DOC')}, {page_count} page(s), "
+                        f"{meta.get('word_count', len(jd_text.split()))} words — full document sent to AI)."
                     )
-                    with st.expander("Preview extracted text"):
-                        st.text(jd_text[:2500])
+                    with st.expander("Preview full extracted text"):
+                        st.text_area(
+                            "Extracted text (complete document)",
+                            value=jd_text,
+                            height=280,
+                            disabled=True,
+                            label_visibility="collapsed",
+                        )
             else:
                 st.session_state.pop("jd_uploaded_sig", None)
                 st.session_state.pop("jd_uploaded_text", None)

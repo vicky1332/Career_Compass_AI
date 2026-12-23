@@ -34,7 +34,12 @@ def render_jd_page(model_name: str) -> None:
     )
 
     with st.container(border=True):
-        input_mode = st.radio("Job description input", ["Paste Text", "Upload File (PDF / DOCX / TXT)"], horizontal=True)
+        input_mode = st.radio(
+            "Job description input",
+            ["Paste Text", "Upload File (PDF / DOCX / TXT)"],
+            horizontal=True,
+            key="jd_input_mode",
+        )
         jd_text = ""
 
         if input_mode == "Paste Text":
@@ -52,22 +57,65 @@ def render_jd_page(model_name: str) -> None:
             )
             st.session_state["jd_text_input"] = jd_text
         else:
-            jd_file = st.file_uploader("Upload job description", type=["pdf", "docx", "txt"])
+            jd_file = st.file_uploader(
+                "Upload job description",
+                type=["pdf", "docx", "txt"],
+                accept_multiple_files=False,
+                key="jd_file_uploader",
+                help="Supported formats: text-based PDF, DOCX, and TXT files (max 200 MB).",
+            )
             if jd_file is not None:
-                try:
-                    doc = process_uploaded_file(jd_file, allowed_extensions=SUPPORTED_JD_EXTENSIONS)
-                    jd_text = doc.full_text
-                    st.success(f"Loaded {doc.filename} ({doc.word_count} words).")
+                file_sig = (jd_file.name, jd_file.size)
+                if st.session_state.get("jd_uploaded_sig") != file_sig:
+                    try:
+                        with st.spinner(f"Reading {jd_file.name}..."):
+                            doc = process_uploaded_file(
+                                jd_file,
+                                allowed_extensions=SUPPORTED_JD_EXTENSIONS,
+                            )
+                        st.session_state["jd_uploaded_sig"] = file_sig
+                        st.session_state["jd_uploaded_text"] = doc.full_text
+                        st.session_state["jd_uploaded_meta"] = {
+                            "filename": doc.filename,
+                            "word_count": doc.word_count,
+                            "file_type": doc.file_type,
+                        }
+                        st.session_state.pop("jd_upload_error", None)
+                    except Exception as exc:
+                        st.session_state["jd_uploaded_sig"] = file_sig
+                        st.session_state["jd_uploaded_text"] = ""
+                        st.session_state["jd_uploaded_meta"] = None
+                        st.session_state["jd_upload_error"] = str(exc)
+
+                if st.session_state.get("jd_upload_error"):
+                    st.error(st.session_state["jd_upload_error"])
+                elif st.session_state.get("jd_uploaded_text"):
+                    meta = st.session_state.get("jd_uploaded_meta") or {}
+                    jd_text = st.session_state["jd_uploaded_text"]
+                    st.success(
+                        f"Loaded **{meta.get('filename', jd_file.name)}** "
+                        f"({meta.get('file_type', 'DOC')}, {meta.get('word_count', len(jd_text.split()))} words)."
+                    )
                     with st.expander("Preview extracted text"):
-                        st.text(jd_text[:2000])
-                except Exception as exc:
-                    st.error(str(exc))
+                        st.text(jd_text[:2500])
+            else:
+                st.session_state.pop("jd_uploaded_sig", None)
+                st.session_state.pop("jd_uploaded_text", None)
+                st.session_state.pop("jd_uploaded_meta", None)
+                st.session_state.pop("jd_upload_error", None)
+                st.caption("Select a text-based PDF, DOCX, or TXT file from your computer, or switch to **Paste Text**.")
 
         include_rewrites = st.checkbox(
             "Generate truthful improved professional summary & rewritten bullets",
             value=True,
+            key="jd_include_rewrites",
         )
-        analyze_btn = st.button("Analyze Job Match", type="primary", disabled=len(jd_text.strip()) < 30)
+        analyze_btn = st.button(
+            "Analyze Job Match",
+            type="primary",
+            disabled=len(jd_text.strip()) < 30,
+            key="jd_analyze_btn",
+        )
 
     if analyze_btn:
         try:

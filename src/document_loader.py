@@ -53,7 +53,11 @@ def _load_with_langchain(file_path: Path, ext: str) -> list[Document]:
 
         return Docx2txtLoader(str(file_path)).load()
     if ext == ".txt":
-        text = file_path.read_text(encoding="utf-8", errors="replace")
+        raw_bytes = file_path.read_bytes()
+        try:
+            text = raw_bytes.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            text = raw_bytes.decode("latin-1", errors="replace")
         return [Document(page_content=text, metadata={"source": file_path.name, "page": 0})]
     raise ValueError(f"Unsupported document extension: {ext}")
 

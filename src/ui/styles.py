@@ -332,6 +332,14 @@ CUSTOM_CSS = """
         background: linear-gradient(135deg, #4338CA 0%, #3730A3 100%);
         box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
     }
+    .stButton > button[kind="primary"]:disabled,
+    .stButton > button:disabled {
+        background: #E2E8F0 !important;
+        color: #94A3B8 !important;
+        box-shadow: none !important;
+        cursor: not-allowed !important;
+        border: 1px solid #CBD5E1 !important;
+    }
 
     /* Empty state box */
     .cc-empty {
